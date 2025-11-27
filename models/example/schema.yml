@@ -19,3 +19,12 @@ models:
             tests:
                 - unique
                 - not_null
+sources:
+    - name: raw # This is the name of your BigQuery dataset (raw)
+      database: dbt-learning-479503 # Must match your BigQuery project ID
+      schema: raw # This usually matches the name above if not specified
+      
+      tables:
+        - name: customer # The name of the table you want to use (customer)
+        - name: orders    # (Include other tables you might use later)
+        - name: products
