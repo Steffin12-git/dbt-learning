@@ -6,10 +6,11 @@ SELECT
     p.Product_Name,
     o.Quantity,
     o.Order_Date
-FROM 
-    {{ source("raw","orders") }} o
-JOIN 
-    {{ ref("stg_customers") }} c ON 
+FROM raw.orders o
+JOIN {{ ref("stg_customers") }} c ON 
         o.Customer_ID = c.Customer_ID
-JOIN {{ source("raw","products") }} p ON
+JOIN raw.products p ON
     o.Product_ID = p.Product_ID
+
+
+    -- {{ source("raw","orders") }}
